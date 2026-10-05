@@ -15,17 +15,17 @@ source=($pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz)
 sha256sums=(7e68bb2de5f12fcd5bab59cec9506524798e06e7022234c6941760e46a280474)
 
 build() {
-  cd $_name-$pkgver
+  cd ${_name//_/-}-$pkgver
   python -m build -wn
 }
 
 check() {
-  cd $_name-$pkgver
+  cd ${_name//_/-}-$pkgver
   pytest
 }
 
 package() {
-  cd $_name-$pkgver
+  cd ${_name//_/-}-$pkgver
   python -m installer -d "$pkgdir" dist/*.whl
 
   local sitepkgs=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
