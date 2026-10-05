@@ -30,5 +30,5 @@ package() {
 
   local sitepkgs=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
   install -d "$pkgdir"/usr/share/licenses
-  ln -s $sitepkgs/$_name-$pkgver.dist-info/licenses/LICENSE "$pkgdir"/usr/share/licenses/$pkgname
+  ln -s $sitepkgs/${_name//_/-}-$pkgver.dist-info/licenses/LICENSE "$pkgdir"/usr/share/licenses/$pkgname
 }
