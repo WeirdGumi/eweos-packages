@@ -1,0 +1,11 @@
+--- a/mypyc/lib-rt/setup.py
++++ b/mypyc/lib-rt/setup.py
+@@ -57,7 +57,7 @@
+         compile_args: list[str] = []
+     else:
+         kwargs = {}
+-        compile_args = ["--std=c++11"]
++        compile_args: list[str] = []
+ 
+     setup(
+         name="test_capi",
